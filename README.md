@@ -56,14 +56,13 @@ The solution provisions:
 
 
 
-#  Why Amazon EFS?
+## Why Amazon EFS?
 
-Amazon EFS was selected because the application requires a **shared POSIX-compliant Linux file system** that multiple EC2 instances can access simultaneously.
+Amazon EFS was selected because the application needs multiple EC2 instances to access the same files at the same time.
 
-Unlike Amazon EBS, which is primarily designed for a single EC2 instance, Amazon EFS enables concurrent access from multiple application servers while automatically scaling storage as files are added.
+EFS provides a **shared POSIX-compliant Linux file system**, which simply means it behaves like a normal Linux hard drive. Applications can create, read, update, and delete files using the same standard Linux file operations they already understand, without requiring code changes or manual file synchronization.
 
-This makes it an excellent solution for applications that rely on shared directories, media uploads, configuration files, or other common file system resources.
-
+Because all EC2 instances mount the same shared file system, files uploaded through one server become immediately available to every other server connected to Amazon EFS.
 
 
 #  Why Terraform?
